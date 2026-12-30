@@ -12,7 +12,8 @@
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tính giá"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};
+va('beforeSend',e=>{try{if(localStorage.getItem('va-off'))return null}catch(x){}return e});
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 <style>
@@ -102,7 +103,7 @@ body.co #bd{display:block;position:fixed;inset:0;background:rgba(10,8,24,.4);z-i
 </section>
 <section class="v" id="v-hh"><div class="row" style="margin:0 0 10px"><input id="pq" type="search" placeholder="Tìm hàng hoá…"><button class="pri" style="flex:none" id="padd">+ Thêm</button></div><div class="card" id="plist"></div><div class="card" id="linkc"></div></section>
 <section class="v" id="v-sg"><div class="card full" id="rvc" hidden></div><div class="card" id="upc" hidden></div><div class="card" id="rpt"></div><div class="card full" id="soldc" hidden></div><div class="card full" id="hist"></div><div class="card full np" id="actc"></div></section>
-<section class="v" id="v-cd"><div class="card" id="cfgc"></div><div class="card" id="uic"></div><div class="card full" id="datac"></div><div class="card full" id="aboutc"><details class="sec"><summary>Giới thiệu</summary><p class="hint" style="margin:-4px 0 8px">Hướng dẫn dùng công cụ này và mã nguồn mở (giấy phép MIT) trên GitHub.</p><div class="g2"><a class="ghost lk" href="https://github.com/quang06091988/congcutinhgia#readme" target="_blank" rel="noopener">📖 Cách sử dụng</a><a class="ghost lk" href="https://github.com/quang06091988/congcutinhgia" target="_blank" rel="noopener">💻 Mã nguồn mở</a></div></details></div></section>
+<section class="v" id="v-cd"><div class="card" id="cfgc"></div><div class="card" id="uic"></div><div class="card full" id="datac"></div><div class="card full" id="aboutc"><details class="sec"><summary>Giới thiệu</summary><p class="hint" style="margin:-4px 0 8px">Hướng dẫn dùng công cụ này và mã nguồn mở (giấy phép MIT) trên GitHub.</p><div class="g2"><a class="ghost lk" href="https://github.com/quang06091988/congcutinhgia#readme" target="_blank" rel="noopener">📖 Cách sử dụng</a><a class="ghost lk" href="https://github.com/quang06091988/congcutinhgia" target="_blank" rel="noopener">💻 Mã nguồn mở</a></div><label class="ck" style="margin-top:12px"><input type="checkbox" id="vaoff"> Không đếm máy này</label><span class="hint">Lượt mở app được đếm ẩn danh bằng Vercel Web Analytics. Hàng hoá, giá, đơn không được gửi đi.</span></details></div></section>
 </main>
 <div id="bd"></div><div id="mo" hidden><div id="md" role="dialog" aria-modal="true"></div></div><div id="snk" hidden></div><div id="toast"></div><div id="rc"></div>
 <script>
@@ -387,6 +388,7 @@ function impJSON(t){let d;try{d=JSON.parse(t)}catch(e){toast('File JSON không �
 /* ---- cài app, trạng thái mạng, service worker ---- */
 let IP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;$('#inst').hidden=false});
 $('#inst').onclick=async()=>{if(!IP)return;IP.prompt();await IP.userChoice;IP=null;$('#inst').hidden=true};
+{const c=$('#vaoff');try{c.checked=!!localStorage.getItem('va-off')}catch(e){}c.onchange=()=>{try{c.checked?localStorage.setItem('va-off','1'):localStorage.removeItem('va-off')}catch(e){c.checked=!c.checked}}}
 const net=()=>$('#off').hidden=navigator.onLine;addEventListener('online',net);addEventListener('offline',net);net();
 /* nhận gói được chia sẻ vào app (Android: Chia sẻ → chọn app) */
 function SHR(){if(!/[?&]shared=1/.test(location.search))return;history.replaceState(null,'',location.pathname);try{caches.open('share').then(c=>c.match('share-pkg').then(async r=>{if(!r)return;const t=await r.text();await c.delete('share-pkg');xOpen(t)}))}catch(e){}}
@@ -469,9 +471,5 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-xg]');if(!
  if(bkDue())toast('Đã lâu chưa sao lưu — vào Cài đặt để sao lưu');
  go(S.cfg.name||S.items.length?'tg':'cd');SHR()})();
 </script>
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-</script>
-<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

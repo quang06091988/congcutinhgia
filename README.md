@@ -17,6 +17,8 @@ Công cụ tính giá bán cho tạp hoá, quán cà phê và tiệm nhỏ: nh�
 5. Thêm hàng đầu tiên (nút **Thêm hàng đầu tiên**), hoặc nhập sẵn từ file CSV (xem [Sao lưu và chuyển dữ liệu](#sao-lưu-và-chuyển-dữ-liệu)).
 
 > Mọi dữ liệu nằm **trong trình duyệt của máy bạn đang dùng**, không gửi lên máy chủ nào. Vì vậy hãy sao lưu thường xuyên.
+>
+> Riêng lượt mở app được đếm ẩn danh bằng Vercel Web Analytics (không kèm hàng hoá, giá hay đơn). Muốn máy này không bị đếm: **Cài đặt → Giới thiệu → Không đếm máy này**.
 
 ## Cách dùng từng tab
 
